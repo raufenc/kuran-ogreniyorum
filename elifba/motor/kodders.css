@@ -434,3 +434,26 @@
 .kd-panel.kd-eslestir.kd-ar h3 { color: var(--kd-kobalt); text-shadow: none; }
 .kd-panel.kd-eslestir.kd-ar .kd-canli span { color: var(--kd-kobalt); text-shadow: none; }
 .kd-panel.kd-ar .kd-esles .secenek, .kd-panel.kd-ar .kd-esles.uc .kd-esles-b .secenek { justify-content: center; min-height: 84px; font: 400 58px/1.2 'Amiri', serif; color: var(--kd-kobalt); }
+
+/* Bağlı yazılışlar: üçlü kart içeriği kadar yer tutar (taşmaz, alt satıra bölünmez); baş, orta, son ayrı renktedir,
+   karta dokununca halkalar ayrılır. boy-zincir: kartlar bir kelimenin bitişik halkalarıdır. */
+.kd-okuma-satir.genis-var { gap: 6px 14px; justify-content: center; }
+.kd-okuma-satir.boy-orta .kd-harf.genis, .kd-okuma-satir.boy-kucuk .kd-harf.genis { width: auto; min-width: 92px; padding-left: 16px; padding-right: 16px; white-space: nowrap; }
+.kd-okuma-satir.boy-orta .kd-harf.genis { min-width: 128px; }
+.kd-okuma-satir .kd-harf.kd-uclu { pointer-events: auto; cursor: pointer; }
+.kd-konum { display: inline-block; transition: margin .28s ease, color .2s; }
+.kd-konum.k0 { color: var(--kd-kobalt); }
+.kd-konum.k1 { color: var(--kd-firuze); }
+.kd-konum.k2 { color: var(--kd-mercan); }
+.kd-harf.ayri .kd-konum + .kd-konum { margin-right: .3em; }
+.kd-harf.tamam .kd-konum, .kd-harf.bulundu .kd-konum { color: inherit; }
+.kd-okuma-satir.boy-zincir { gap: 0; flex-wrap: nowrap; width: auto; pointer-events: auto; }
+.kd-okuma-satir.boy-zincir .kd-harf, .kd-okuma-satir.boy-zincir.kip-kulak .kd-harf { width: auto; min-width: 0; padding: 0 0 14px; border: 0; border-radius: 14px; background: transparent; font-size: 200px; line-height: 1.3; opacity: 1; cursor: pointer; transition: background .2s, color .2s; }
+.kd-okuma-satir.boy-zincir .kd-harf:hover { transform: none; background: rgba(243, 213, 132, .5); }
+.kd-okuma-satir.boy-zincir .kd-harf.tamam { background: rgba(47, 125, 79, .16); }
+.kd-okuma-satir.boy-zincir .kd-harf.yanlis { background: rgba(216, 69, 43, .22); }
+/* Bağlı üçlü kartlar az sayıda olur: tek harften iri yazılır ki halkaların biçimi seçilsin */
+.kd-okuma-satir.boy-kucuk .kd-harf.genis { font-size: 80px; line-height: 1.42; }
+/* on dörtten çok kart olunca dört satıra iner: levhaya sığsın diye yazı küçülür */
+.kd-okuma-satir.boy-kucuk.cok .kd-harf.genis { font-size: 64px; line-height: 1.46; }
+.kd-okuma-satir.boy-kucuk.cok.genis-var { gap: 2px 12px; }

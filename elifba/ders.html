@@ -33,7 +33,7 @@
 <script src="app/sanat.js"></script>
 <script>
   var dersId = new URLSearchParams(location.search).get('d') || 'kuran-01';
-  if (!/^kuran-(0[1-9]|1[0-3])$/.test(dersId)) dersId = 'kuran-01';
+  if (!/^kuran-(0[1-9]|1[0-5])$/.test(dersId)) dersId = 'kuran-01';
   document.write('<script src="dersler/' + dersId + '/ders.js"><\/script>');
 </script>
 <script>

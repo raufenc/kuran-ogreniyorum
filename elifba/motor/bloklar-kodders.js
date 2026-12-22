@@ -919,11 +919,20 @@
         function karis(a, ad) { return d.karisik ? ctx.karistir(a.slice(), ad + d.id) : a; }
         var hepsi = d.parcalar.map(function (x, i) { return i; }), adim = d.adim || 1;
         var liste = karis(d.sira || hepsi, 'oku'), tahta = k === 'av' ? karis(d.tahta, 'tahta') : null;
-        var goster = k === 'kulak' ? karis(hepsi, 'kart') : k === 'av' ? tahta : k === 'nokta' ? [] : liste;
+        // d.zincir: kartlar bir kelimenin halkalarıdır, yerleri karıştırılmaz (boyut 'zincir' ile bitişik yazılır)
+        var goster = k === 'kulak' ? (d.zincir ? hepsi : karis(hepsi, 'kart')) : k === 'av' ? tahta : k === 'nokta' ? [] : liste;
         var satir = el('div', { class: 'kd-okuma-satir kip-' + k + (d.boyut ? ' boy-' + d.boyut : ''), dir: 'rtl', lang: 'ar', style: 'top:' + (d.y || 400) + 'px' });
+        /* Bağlı yazılış: parça.par verilirse (baş, orta, son) her konum kendi renginde yazılır; kulak ve av dışındaki
+           kiplerde karta dokununca halkalar ayrılır. Birden çok harfli kart (genis) içeriği kadar yer tutar. */
         var harfler = goster.map(function (pi, n) {
-          return satir.appendChild(el('button', { class: 'kd-harf', type: 'button', 'aria-label': d.parcalar[pi].ad, disabled: k !== 'kulak' || null, text: d.parcalar[pi].m,
-            onclick: function () { if (bitti_) return; if (k === 'kulak') hamle('kulak', { i: pi, h: liste[sira] }); else if (k === 'av') hamle('avla', { n: n, r: sira }); } }));
+          var P_ = d.parcalar[pi], par = P_.par, oyun = k === 'kulak' || k === 'av';
+          var yalin = String(P_.m).replace(/\u200d/g, ''), genis = par || (yalin.length > 1 && yalin !== '\u0644\u0627');   // Lamelif tek harf sayılır
+          var h = satir.appendChild(el('button', { class: 'kd-harf' + (genis ? ' genis' : '') + (par ? ' kd-uclu' : ''), type: 'button', 'aria-label': P_.ad,
+            disabled: (k !== 'kulak' && !par) || null, text: par ? null : P_.m,
+            onclick: function () { if (par && !oyun) { h.classList.toggle('ayri'); return; } if (bitti_) return; if (k === 'kulak') hamle('kulak', { i: pi, h: liste[sira] }); else if (k === 'av') hamle('avla', { n: n, r: sira }); } }));
+          if (par) par.forEach(function (m, j) { h.appendChild(el('span', { class: 'kd-konum k' + (j === par.length - 1 && j > 0 ? 2 : j), text: m })); });
+          if (genis) satir.classList.add('genis-var'); if (goster.length > 14) satir.classList.add('cok');
+          return h;
         });
         if (k === 'av') { satir.classList.add('kip-kulak'); harfler.forEach(function (h) { h.disabled = false; }); }
         sahneKat.appendChild(satir);
