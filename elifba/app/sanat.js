@@ -34,9 +34,11 @@
     options = options || {};
     var mood = options.pose || options.mood || 'smile', maskot = root.BiriMaskot;
     if (!maskot) return '';
-    return maskot.svg(mood, {label: options.label || 'Biri', cls: 'maskot maskot-' + maskot.mood(mood), small: options.small, still: options.still, tema: options.tema, kit: options.kit});
+    return maskot.svg(mood, {label: options.label || 'Biri', cls: 'maskot maskot-' + maskot.mood(mood), small: options.small, still: options.still, tema: options.tema, kit: options.kit, sapka: options.sapka});
   }
   function logo(options) { return root.BiriMaskot ? root.BiriMaskot.logo(options) : ''; }
+  // data-sade: maskot düz çizilir; şapka, kep, kapüşonlu ve ayakkabı giydirilmez (öğrenci yolculuğu, 30 Kasım 2026)
+  function sade(node) { return node.hasAttribute('data-sade') ? false : undefined; }
 
   /* ---------- Karakterler ---------- */
   var FIGURES = {
@@ -167,7 +169,7 @@
       var kind = node.dataset.art;
       node.innerHTML = kind === 'sky' ? sky(Number(node.dataset.count) || 40, node.dataset.seed || 'kapi', Number(node.dataset.width) || 0, Number(node.dataset.height) || 0) : kind === 'skyline' ? skyline() :
         kind === 'emblem' ? emblem(node.dataset.series, 'emblem') : kind === 'pul' ? pulArt(node.dataset.pul) : kind === 'avatar' ? avatar({figure: node.dataset.figure, color: node.dataset.color}) :
-        kind === 'logo' ? logo({label: node.dataset.label}) : hilal({mood: node.dataset.mood || 'smile', pose: node.dataset.pose, label: node.dataset.label, still: node.hasAttribute('data-still')});
+        kind === 'logo' ? logo({label: node.dataset.label}) : hilal({mood: node.dataset.mood || 'smile', pose: node.dataset.pose, label: node.dataset.label, still: node.hasAttribute('data-still'), kit: sade(node), sapka: sade(node)});
     });
   }
   if (root.document) root.document.addEventListener('DOMContentLoaded', function () { paint(root.document); });

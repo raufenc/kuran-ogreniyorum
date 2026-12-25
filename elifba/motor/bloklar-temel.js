@@ -644,9 +644,9 @@
       ]);
       // Canlı derste kapanışı hoca üstteki düğmeyle yapar; özet panelde açılır.
       else if (canliDers) dugmeler = el('p', { class: 'kapanis-not', text: hoca ? 'Kapanış kartı birazdan altta açılır; dersi oradan tek düğmeyle bitirebilirsiniz. Ders özeti panelinizde de durur.' : 'Hocamız dersi bitirince ders özetin panelinde görünecek.' });
-      else if (kurumda) dugmeler = el('div', { class: 'sonu-dugmeler' }, [el('a', { class: 'dug ana', href: 'panel.html', text: 'Panelime dön' })]);
+      else if (kurumda) dugmeler = el('div', { class: 'sonu-dugmeler' }, [el('a', { class: 'dug ana', href: '/panel', text: 'Panelime dön' })]);
       // Eski rapor sayfası kapandı; hesapsız derste rapor tutulmaz.
-      else dugmeler = el('div', { class: 'sonu-dugmeler' }, [el('a', { class: 'dug ana', href: 'index.html', text: 'Ders listesine dön' })]);
+      else dugmeler = el('div', { class: 'sonu-dugmeler' }, [el('a', { class: 'dug ana', href: '/', text: 'Ders listesine dön' })]);
       var kap = el('div', { class: 'kapanis' });
       var isinlar = '';
       for (var i = 0; i < 24; i++) isinlar += '<rect x="796" y="70" width="8" height="70" rx="4" fill="#e9b949" opacity=".5" transform="rotate(' + (i * 15) + ' 800 330)"/>';
@@ -670,9 +670,9 @@
         '</g>' + rozetIkon + '</g></svg>';
       var metin = el('div', { class: 'kapanis-metin' }, [
         el('h1', { text: b.baslik || 'Ders tamamlandı' }),
-        el('p', { class: max ? 'kapanis-puan' : 'kapanis-puan bos', html: puanMetni }),
+        kurumda && (!canliDers || hoca) ? null : el('p', { class: max ? 'kapanis-puan' : 'kapanis-puan bos', html: puanMetni }),
         el('div', { class: 'kapanis-maddeler' }, maddeler.map(function (m) {
-          return el('span', { style: { '--r': m.renk } }, [el('b', { text: m.baslik }), ' ', m.metin]);
+          return el('span', { style: { '--r': m.renk } }, [el('b', { text: m.baslik }), el('span', { text: m.metin })]);
         })),
         b.dua ? el('p', { class: 'kapanis-dua', text: b.dua }) : null,
         dugmeler
