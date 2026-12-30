@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mahreçli Elifbâ Dersleri</title>
+<meta name="description" content="On beş Elifbâ dersi ve yirmi sekiz harfin mahreç filmi. İzle, dinle, sen de söyle.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1546b8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root { --z: #1546b8; --k: #0e3390; --v: #ffc53d; --murekkep: #12204f; color-scheme: light; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--z); color: #fff; font: 700 17px/1.45 Nunito, system-ui, sans-serif; transition: background-color .5s ease; }
+button, a { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; border: 0; background: none; padding: 0; }
+:focus-visible { outline: 3px solid var(--v); outline-offset: 3px; }
+h1, h2, h3 { margin: 0; font-family: "Baloo 2", Nunito, sans-serif; font-weight: 800; line-height: 1.08; text-wrap: balance; }
+.ar { font-family: Amiri, serif; direction: rtl; }
+.sar { max-width: 1480px; margin: 0 auto; padding-inline: max(20px, env(safe-area-inset-left)) max(20px, env(safe-area-inset-right)); }
+
+header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 28px; padding-block: 18px 16px; }
+h1 { font-size: clamp(26px, 3vw, 36px); }
+header nav { display: flex; gap: 8px; }
+header nav a { padding: 10px 18px; border-radius: 999px; background: var(--k); text-decoration: none; white-space: nowrap; transition: background-color .5s ease; }
+header nav a:hover { background: #fff; color: var(--murekkep); }
+
+.sahne { display: grid; grid-template-columns: minmax(0, 1fr) 372px; gap: 22px; align-items: start; }
+.ekran { background: var(--murekkep); border-radius: 18px; overflow: hidden; aspect-ratio: 16 / 9; }
+.ekran video { display: block; width: 100%; height: 100%; }
+.kunye { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; padding: 18px 2px 0; }
+.kunye h2 { font-size: clamp(26px, 2.9vw, 40px); }
+.kunye p { margin: 4px 0 0; font-variant-numeric: tabular-nums; }
+.isler { display: flex; flex-wrap: wrap; gap: 10px; }
+.dug { display: inline-flex; align-items: center; min-height: 50px; padding: 8px 22px; border-radius: 999px; background: var(--v); color: var(--murekkep); font-weight: 800; text-decoration: none; }
+.dug.iki { background: var(--k); color: #fff; transition: background-color .5s ease; }
+.dug:hover { background: #fff; color: var(--murekkep); }
+.atla { margin-top: 18px; }
+.atla[hidden] { display: none; }
+.atla p { margin: 0 0 10px; }
+.atla div { display: flex; flex-wrap: wrap; gap: 12px; }
+.atla button { display: flex; align-items: center; gap: 14px; min-height: 68px; padding: 4px 20px 4px 14px; border-radius: 16px; background: #fff; color: var(--murekkep); text-align: left; transition: transform .15s ease; }
+.atla button:hover { transform: translateY(-3px); }
+.atla .ar { min-width: 44px; font-size: 38px; line-height: 1.5; text-align: center; color: var(--k); }
+.atla small { display: block; font-size: 15px; font-variant-numeric: tabular-nums; }
+
+.liste { list-style: none; margin: 0; padding: 0 6px 0 0; display: grid; gap: 8px; max-height: min(78vh, 820px); overflow-y: auto; scrollbar-color: #ffffff80 transparent; scrollbar-width: thin; overscroll-behavior: contain; }
+.liste button { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 14px; align-items: center; width: 100%; padding: 7px; border-radius: 14px; background: var(--k); text-align: left; transition: background-color .5s ease; }
+.liste button:hover { background: #ffffff30; }
+.liste button[aria-current] { background: #fff; color: var(--murekkep); }
+.liste img { display: block; width: 116px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 9px; background: var(--z); }
+.liste b { display: block; font: 700 18px/1.15 "Baloo 2", Nunito, sans-serif; }
+.liste span span { display: block; font-size: 15px; }
+
+.harfler { margin-top: 56px; padding-block: 48px 72px; background: #fff; color: var(--murekkep); }
+.harfler h2 { font-size: clamp(32px, 4.4vw, 58px); color: var(--k); }
+.harfler .ust { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px 40px; margin-bottom: 26px; }
+.harfler .ust p { margin: 8px 0 0; font-size: 19px; }
+.yer { display: flex; flex-wrap: wrap; gap: 8px; }
+.yer button { min-height: 46px; padding: 6px 20px; border-radius: 999px; background: #e7ecfa; font-weight: 800; }
+.yer button:hover { background: #d3dcf7; }
+.yer button[aria-pressed="true"] { background: var(--murekkep); color: #fff; }
+.izgara { direction: rtl; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 12px; list-style: none; margin: 0; padding: 0; }
+.izgara button { display: flex; flex-direction: column; align-items: center; width: 100%; padding: 6px 4px 14px; border-radius: 18px; color: #fff; background: var(--r); transition: transform .16s ease, opacity .25s ease, filter .25s ease; }
+.izgara button:hover { transform: translateY(-4px) scale(1.02); }
+.izgara .ar { font-size: clamp(42px, 5vw, 76px); line-height: 1.62; }
+.izgara .ad { direction: ltr; font: 700 18px/1.1 "Baloo 2", Nunito, sans-serif; }
+.izgara li.sonuk button { opacity: .16; filter: grayscale(1); }
+[data-y="bogaz"] { --r: #c23a2b; } [data-y="dil"] { --r: #1546b8; } [data-y="dudak"] { --r: #0b7a55; }
+
+dialog { width: min(1120px, calc(100vw - 24px)); max-width: none; max-height: calc(100dvh - 24px); padding: 0; border: 0; border-radius: 20px; background: #fff; color: var(--murekkep); overflow: auto; }
+dialog::backdrop { background: #0a1235d9; }
+dialog video { display: block; width: 100%; aspect-ratio: 16 / 9; max-height: calc(100dvh - 118px); background: #f8efda; object-fit: contain; }
+.alt { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; padding: 14px 20px 16px; }
+.alt h3 { font-size: 28px; }
+.alt div { display: flex; flex-wrap: wrap; gap: 8px; }
+.alt button { min-height: 46px; padding: 6px 18px; border-radius: 999px; background: #e7ecfa; font-weight: 800; }
+.alt button:hover { background: #d3dcf7; }
+.alt .kapat { background: var(--murekkep); color: #fff; }
+.alt .kapat:hover { background: #26377d; }
+
+@media (max-width: 1020px) {
+  .sahne { grid-template-columns: minmax(0, 1fr); }
+  .liste { max-height: none; padding: 0; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+}
+@media (max-width: 640px) {
+  header { padding-block: 14px 12px; }
+  header nav { width: 100%; } header nav a { flex: 1; padding: 10px 8px; text-align: center; }
+  .sahne .ekran { margin-inline: -20px; border-radius: 0; }
+  .isler, .isler .dug { width: 100%; justify-content: center; }
+  .atla div { display: grid; grid-template-columns: 1fr 1fr; } .atla button { padding: 4px 10px; gap: 8px; }
+  .izgara { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; }
+  .alt div { width: 100%; } .alt button { flex: 1 1 40%; }
+  #sonra { order: 1; } #once { order: 0; } #bastan { order: 2; } #kapat { order: 3; }
+  .yer { width: 100%; display: grid; grid-template-columns: repeat(4, auto); } .yer button { padding: 6px 4px; }
+}
+@media (prefers-reduced-motion: reduce) { *, html { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+<header class="sar">
+  <h1>Mahreçli Elifbâ Dersleri</h1>
+  <nav aria-label="Bölümler"><a href="#dersler">Dersler</a><a href="#harfler">Harflerin mahreci</a></nav>
+</header>
+<main>
+  <section class="sar sahne" id="dersler" aria-label="Dersler">
+    <div>
+      <div class="ekran"><video id="v" controls playsinline preload="metadata"></video></div>
+      <div class="kunye">
+        <div><h2 id="ad"></h2><p id="bilgi"></p></div>
+        <div class="isler"><a class="dug" id="lms">Etkileşimli dersi aç</a><a class="dug iki" id="indir" download>Videoyu indir</a></div>
+      </div>
+      <div class="atla" id="atla"><p>Harfin mahrecine git</p><div></div></div>
+    </div>
+    <ol class="liste" id="liste"></ol>
+  </section>
+  <section class="harfler" id="harfler">
+    <div class="sar">
+      <div class="ust">
+        <div><h2>Harf nereden çıkıyor?</h2><p>Bir harfe dokun, mahrecini gör, Hâfız Efendi'den dinle.</p></div>
+        <div class="yer" role="group" aria-label="Çıktığı yere göre göster"><button type="button" data-s="" aria-pressed="true">Hepsi</button><button type="button" data-s="bogaz" aria-pressed="false">Boğaz</button><button type="button" data-s="dil" aria-pressed="false">Dil</button><button type="button" data-s="dudak" aria-pressed="false">Dudak</button></div>
+      </div>
+      <ul class="izgara" id="izgara"></ul>
+    </div>
+  </section>
+</main>
+<dialog id="film" aria-labelledby="fad">
+  <video id="fv" playsinline controls></video>
+  <div class="alt"><h3 id="fad"></h3><div><button type="button" id="once">Önceki harf</button><button type="button" id="bastan">Baştan izle</button><button type="button" id="sonra">Sonraki harf</button><button type="button" class="kapat" id="kapat">Kapat</button></div></div>
+</dialog>
+<script src="veri.js"></script>
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); }, V = window.VERI, v = $('v'), fv = $('fv'), film = $('film'), secili = -1, acik = -1, iki = function (n) { return ('0' + n).slice(-2); };
+  function dk(s) { s = Math.floor(s); return Math.floor(s / 60) + ':' + iki(s % 60); }
+  function el(ad, oz, ic) { var e = document.createElement(ad); for (var k in oz || {}) if (k === 'text') e.textContent = oz[k]; else e.setAttribute(k, oz[k]); (ic || []).forEach(function (x) { e.appendChild(x); }); return e; }
+  function depo(k, d) { try { if (d === undefined) return localStorage.getItem(k); localStorage.setItem(k, d); } catch (e) { return null; } }
+
+  // Dersler
+  V.dersler.forEach(function (d, i) {
+    var b = el('button', { type: 'button' }, [el('img', { src: 'dersler/kuran-' + iki(d.n) + '/kapak.webp', alt: '', width: 116, height: 65, loading: i > 6 ? 'lazy' : 'eager' }),
+      el('span', {}, [el('b', { text: d.ad }), el('span', { text: d.n + '. ders, ' + dk(d.sure) })])]);
+    b.addEventListener('click', function () { dersAc(i, 0, true); if (innerWidth <= 1020) $('dersler').scrollIntoView(); });
+    $('liste').appendChild(el('li', {}, [b]));
+  });
+  function git(s) { if (v.readyState >= 1) v.currentTime = s; else v.addEventListener('loadedmetadata', function () { v.currentTime = s; }, { once: true }); }
+  function oynat(x) { var p = x.play(); if (p) p.catch(function () {}); }
+  function dersAc(i, s, cal) {
+    var d = V.dersler[i], yol = 'video/ders-' + iki(d.n) + '.mp4';
+    if (i !== secili) {
+      secili = i; v.poster = 'dersler/kuran-' + iki(d.n) + '/kapak.webp'; v.src = yol;
+      document.documentElement.style.setProperty('--z', d.renk[0]); document.documentElement.style.setProperty('--k', d.renk[1]);
+      document.querySelector('meta[name=theme-color]').content = d.renk[0];
+      $('ad').textContent = d.ad; $('bilgi').textContent = d.n + '. ders, ' + dk(d.sure); $('lms').href = 'ders.html?d=kuran-' + iki(d.n); $('indir').href = yol; $('indir').setAttribute('download', 'Elifba ' + iki(d.n) + ' ' + d.ad + '.mp4');
+      var k = $('atla'), ic = k.lastElementChild; ic.textContent = ''; k.hidden = !d.mah.length;
+      d.mah.forEach(function (q) {
+        var h = V.harfler.find(function (x) { return x.k === q[0]; }), b = el('button', { type: 'button' }, [el('span', { class: 'ar', lang: 'ar', text: h.y }), el('span', {}, [el('span', { text: h.ad }), el('small', { text: dk(q[1]) })])]);
+        b.addEventListener('click', function () { git(q[1]); oynat(v); $('dersler').scrollIntoView(); }); ic.appendChild(b);
+      });
+      [].forEach.call($('liste').querySelectorAll('button'), function (b, j) { if (j === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+      var o = $('liste').children[i], L = $('liste'); if (L.scrollHeight > L.clientHeight) L.scrollTop = o.offsetTop - L.offsetTop - 60;
+      depo('elifba:ders', d.n); if (cal) history.replaceState(null, '', '#ders-' + d.n);
+    }
+    if (s) git(s); if (cal) oynat(v);
+  }
+
+  // Harfler
+  V.harfler.forEach(function (h, i) {
+    var b = el('button', { type: 'button', 'data-y': h.yer }, [el('span', { class: 'ar', lang: 'ar', text: h.y }), el('span', { class: 'ad', text: h.ad })]);
+    b.addEventListener('click', function () { filmAc(i); }); $('izgara').appendChild(el('li', { 'data-y': h.yer }, [b]));
+  });
+  function filmAc(i) {
+    acik = (i + V.harfler.length) % V.harfler.length; var h = V.harfler[acik];
+    v.pause(); $('fad').textContent = h.ad; fv.src = 'dersler/kuran-' + iki(h.n) + '/mahrec/' + h.k + '.mp4'; if (!film.open) film.showModal(); oynat(fv);
+  }
+  $('once').onclick = function () { filmAc(acik - 1); }; $('sonra').onclick = function () { filmAc(acik + 1); };
+  $('bastan').onclick = function () { fv.currentTime = 0; oynat(fv); }; $('kapat').onclick = function () { film.close(); };
+  film.addEventListener('close', function () { fv.pause(); fv.removeAttribute('src'); fv.load(); var b = $('izgara').children[acik]; if (b) b.firstElementChild.focus({ preventScroll: true }); });
+  film.addEventListener('click', function (e) { if (e.target === film) film.close(); });
+  [].forEach.call(document.querySelectorAll('.yer button'), function (b) {
+    b.addEventListener('click', function () {
+      [].forEach.call(document.querySelectorAll('.yer button'), function (x) { x.setAttribute('aria-pressed', x === b); });
+      [].forEach.call($('izgara').children, function (li) { li.classList.toggle('sonuk', !!b.dataset.s && li.dataset.y !== b.dataset.s); });
+    });
+  });
+
+  function adresten() { var m = /^#ders-(\d+)$/.exec(location.hash), n = m ? +m[1] : 0; return V.dersler.findIndex(function (d) { return d.n === n; }); }
+  addEventListener('hashchange', function () { var i = adresten(); if (i >= 0) dersAc(i); });
+  var ilk = adresten(); if (ilk < 0) ilk = V.dersler.findIndex(function (d) { return d.n === +depo('elifba:ders'); });
+  dersAc(ilk < 0 ? 0 : ilk);
+})();
+</script>
+</body>
+</html>
